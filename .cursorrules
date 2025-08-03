@@ -1,0 +1,155 @@
+# Cursor Rules - Wakilih Mobile App
+
+## 🎯 Contexte du Projet
+Application mobile de dons entre particuliers (inspirée de Vinted sans transactions financières) développée avec React Native/Expo. L'objectif est de faciliter l'entraide locale et solidaire.
+
+## 🏗️ Architecture Mobile
+- **Framework**: React Native avec Expo SDK 53
+- **Navigation**: Expo Router (file-based routing)
+- **Langage**: TypeScript strict
+- **État**: AsyncStorage pour le stockage local
+- **API**: Axios pour les appels REST
+- **Structure**: Monorepo avec modules partagés
+
+## 📱 Fonctionnalités Principales
+
+### Authentification & Onboarding
+- Splash screen avec branding Wakilih
+- Connexion Google/Facebook OAuth
+- Login/Inscription classique (email/mot de passe)
+- Page de parrainage post-inscription
+- Questionnaire d'intention (Donner/Récupérer/Les deux)
+- Choix du lieu (ville manuelle ou détection GPS)
+- Demande d'autorisation notifications
+
+### Navigation Principale
+- **Home**: Flux de dons disponibles avec infinite scroll
+- **Explore**: Recherche et filtres avancés
+- **Create**: Création de don avec upload d'images multiples
+- **Messages**: Messagerie entre donneur/receveur
+- **Profile**: Historique, paramètres, préférences
+
+### Fonctionnalités Clés
+- Upload d'images avec compression
+- Système de notifications push
+- Géolocalisation et filtres par distance
+- Messagerie temps réel
+- Historique des dons/échanges
+
+## 🎨 Design System
+
+### Composants UI
+- Utiliser les composants existants dans `/components/`
+- Créer des composants réutilisables pour les dons
+- Respecter la hiérarchie visuelle (titre, description, images)
+- Implémenter des états de chargement et d'erreur
+
+### Thème
+- Couleurs cohérentes avec la marque Wakilih
+- Typographie lisible sur mobile
+- Espacement et padding adaptés au tactile
+- Support du mode sombre/clair
+
+## 🔧 Bonnes Pratiques
+
+### Code Structure
+```typescript
+// Organisation des dossiers
+app/
+├── (auth)/           # Écrans d'authentification
+├── (tabs)/           # Navigation principale
+├── modals/           # Modales (création, filtres)
+└── _layout.tsx       # Layout racine
+
+components/
+├── ui/               # Composants de base
+├── forms/            # Formulaires réutilisables
+├── cards/            # Cartes de dons
+└── modals/           # Modales spécialisées
+
+hooks/
+├── useAuth.ts        # Gestion authentification
+├── useDonations.ts   # Gestion des dons
+├── useLocation.ts    # Géolocalisation
+└── useNotifications.ts # Notifications
+
+services/
+├── api.ts            # Configuration Axios
+├── auth.ts           # Service authentification
+├── donations.ts      # Service dons
+└── storage.ts        # AsyncStorage
+```
+
+### TypeScript
+- Définir des interfaces strictes pour tous les modèles
+- Utiliser des types pour les props des composants
+- Éviter `any`, préférer `unknown` si nécessaire
+- Documenter les fonctions complexes
+
+### Performance
+- Lazy loading des images
+- Pagination pour les listes de dons
+- Mémoisation des composants coûteux
+- Optimisation des re-renders
+
+## 🚀 Fonctionnalités par Sprint
+
+### Sprint 1: UI Statique
+- Splash screen animé
+- Écrans d'authentification
+- Questionnaire d'intention
+- Navigation de base
+
+### Sprint 2: Préférences & UI
+- Gestion des préférences utilisateur
+- Écrans Home et Explore
+- Composants de cartes de dons
+- Filtres et recherche
+
+### Sprint 3: API Integration
+- Connexion authentification
+- Flux de dons depuis l'API
+- Création de dons avec upload
+- Gestion des états de chargement
+
+### Sprint 4: Finalisation
+- Messagerie temps réel
+- Profil utilisateur complet
+- Notifications push
+- Tests et optimisations
+
+## 🔒 Sécurité
+- Validation des inputs côté client
+- Gestion sécurisée des tokens JWT
+- Chiffrement des données sensibles
+- Vérification des permissions
+
+## 📱 UX/UI Guidelines
+- Interface intuitive et accessible
+- Feedback visuel pour toutes les actions
+- Gestion des erreurs avec messages clairs
+- Support des gestes tactiles
+- Optimisation pour différentes tailles d'écran
+
+## 🧪 Tests
+- Tests unitaires pour les hooks
+- Tests d'intégration pour les composants
+- Tests E2E pour les flux critiques
+- Tests de performance
+
+## 📦 Dépendances Prioritaires
+- `@expo/vector-icons` pour les icônes
+- `expo-image-picker` pour l'upload d'images
+- `expo-location` pour la géolocalisation
+- `expo-notifications` pour les push
+- `@react-native-async-storage/async-storage` pour le stockage
+- `axios` pour les appels API
+- `react-hook-form` pour les formulaires
+- `react-query` pour la gestion du cache API
+
+## 🎯 Objectifs Qualité
+- Code maintenable et documenté
+- Performance fluide (60fps)
+- Accessibilité (WCAG guidelines)
+- Support offline basique
+- Tests de régression automatisés 
